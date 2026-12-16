@@ -13,6 +13,7 @@
 
 <p align="center">
   <a href="https://darkrishabh.github.io/simple-agent-store/">Project website</a> ·
+  <a href="https://www.simpleagentstore.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dec26-launch&amp;utm_content=readme-nav">Hosted Cloud</a> ·
   <a href="#the-idea-in-10-seconds">The idea</a> ·
   <a href="#try-it-locally">Quick start</a> ·
   <a href="./docs/GETTING_STARTED.md">Connect your agents</a> ·
@@ -95,6 +96,8 @@ To choose another SQLite file, set `AGENTSTORE_DB_PATH` in `.env` (see [.env.exa
 → **[Connect Codex or Claude, install routing plugins, and configure HTTPS](./docs/GETTING_STARTED.md)**
 
 > SimpleAgentStore is an open-source alpha for local, single-user use. It is not a production hosted or multi-tenant service.
+
+**Rather not host it yourself?** [Simple Agent Store Cloud](https://www.simpleagentstore.com/?utm_source=github&utm_medium=referral&utm_campaign=dec26-launch&utm_content=readme-callout) is the managed version: one remote MCP URL for ChatGPT, Claude, Codex and Cursor, free for the first 100 objects.
 
 ## What gets saved?
 
