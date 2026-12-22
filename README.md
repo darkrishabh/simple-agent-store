@@ -116,6 +116,8 @@ npm run mcp:http
 
 Your local MCP endpoint is **`http://127.0.0.1:4311/mcp`**. The dashboard and MCP server share `data/agentstore.sqlite` by default.
 
+No agent client at hand? [`examples/node-client.mjs`](./examples/node-client.mjs) is a plain-script MCP client that stores one note, searches for it and prints it — `node examples/node-client.mjs` against the running server.
+
 To choose another SQLite file, set `AGENTSTORE_DB_PATH` in `.env` (see [.env.example](./.env.example)). PostgreSQL is **not implemented**; a PostgreSQL connection URL will not work. Docker uses its own named volume, separate from the native database.
 
 → **[Connect Codex or Claude, install routing plugins, and configure HTTPS](./docs/GETTING_STARTED.md)**
