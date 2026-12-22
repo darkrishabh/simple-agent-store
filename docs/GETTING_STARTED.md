@@ -73,6 +73,22 @@ codex mcp list
 
 Restart the Codex app or CLI session after registering the server.
 
+### Cursor
+
+Cursor reads MCP servers from `.cursor/mcp.json` in a project, or `~/.cursor/mcp.json` for every project. Merge this entry into that file (create it if it does not exist) rather than overwriting existing servers:
+
+```json
+{
+  "mcpServers": {
+    "simpleagentstore": {
+      "url": "http://127.0.0.1:4311/mcp"
+    }
+  }
+}
+```
+
+Keep the server running (the Compose service or `npm run mcp:http` above; Cursor must run on the same machine), then restart Cursor or reload its MCP settings and enable `simpleagentstore`. Confirm the connection by checking that all five tools are listed for the server: `store_object`, `get_object`, `list_objects`, `search_objects` and `delete_object`.
+
 ## Stdio alternative
 
 Run these commands from the repository root. The client launches the MCP process, so a separate HTTP server is not required.
