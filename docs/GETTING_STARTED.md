@@ -58,6 +58,8 @@ npm run mcp:http
 
 The endpoint is `http://127.0.0.1:4311/mcp`. Keep this process running. Local HTTP clients must run on the same machine.
 
+A plain-script client that needs no agent: [`examples/node-client.mjs`](../examples/node-client.mjs) stores one note, searches for it and prints it. Run `node examples/node-client.mjs` from the repository root while the server is up.
+
 ### Claude Code
 
 ```bash
