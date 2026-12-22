@@ -16,7 +16,15 @@
   "homepage": "https://simpleagentstore.com",
   "keywords": [
     "agents",
+    "ai-agents",
     "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude",
+    "codex",
+    "cursor",
+    "local-first",
+    "self-hosted",
     "object-store",
     "sqlite"
   ],

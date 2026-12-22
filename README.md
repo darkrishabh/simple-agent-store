@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://github.com/darkrishabh/simple-agent-store/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/darkrishabh/simple-agent-store/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-f4b860?style=flat-square" alt="Apache License 2.0" /></a>
+  <a href="https://github.com/darkrishabh/simple-agent-store/releases"><img src="https://img.shields.io/github/v/release/darkrishabh/simple-agent-store?style=flat-square&label=release&color=c5ff75" alt="Latest release" /></a>
   <img src="https://img.shields.io/badge/status-open--source_alpha-6b7280?style=flat-square" alt="Status: open-source alpha" />
   <img src="https://img.shields.io/badge/Node.js-22%2B-339933?style=flat-square" alt="Node.js 22 or later" />
   <img src="https://img.shields.io/badge/storage-SQLite-003B57?style=flat-square" alt="SQLite storage" />
@@ -24,6 +25,10 @@
 ## Save in Claude. Find in Codex.
 
 **One place for the things you tell your agents to keep.**
+
+<p align="center">
+  <img src="./docs/assets/demo-save-in-claude-find-in-codex.svg" alt="Illustration: ask Claude to save a note, it is stored locally with store_object; later ask Codex what you saved and it finds it with search_objects and get_object." width="100%" />
+</p>
 
 SimpleAgentStore is a small, user-owned object store. Connect your agents to the same store, save something in one conversation, and retrieve it from another agent later. Your data lives in a local SQLite file—not inside a particular agent's chat history.
 
@@ -69,6 +74,26 @@ Both services share a persistent SQLite volume. No database credentials are need
 Install the [bundled Codex or Claude plugin](./docs/GETTING_STARTED.md) to get the MCP connection and routing skill together.
 
 Stop with `docker compose down`; your data stays. See [Docker setup and backups](./docs/DOCKER.md).
+
+#### Connect any MCP client in one step
+
+With the store running, point your client at the local endpoint. Claude Code:
+
+```bash
+claude mcp add --transport http simpleagentstore http://127.0.0.1:4311/mcp
+```
+
+Cursor, Claude-compatible clients and anything else that reads an `mcpServers` file:
+
+```json
+{
+  "mcpServers": {
+    "simpleagentstore": { "type": "http", "url": "http://127.0.0.1:4311/mcp" }
+  }
+}
+```
+
+Ready-made files for Codex and VS Code are in [`integrations/`](./integrations). Use the bundled plugin **or** a manual connection, not both.
 
 ### Native Node.js
 
@@ -130,6 +155,15 @@ RAG. A vector database. A knowledge graph. Hidden agent memory. A workflow or re
 
 MCP is **an adapter**, not the canonical protocol. SQLite is **the MVP backend**, not the product boundary. Store information now; let the agent decide how to use it later.
 
+## How it compares
+
+| | SimpleAgentStore | Agent "memory" servers | Your agent's built-in memory |
+| --- | --- | --- | --- |
+| **What gets kept** | Only what you ask to save | Whatever the model decides | Whatever the app decides |
+| **Retrieval** | Deterministic filters and full-text search | Embeddings, ranked by similarity | Hidden |
+| **Works across agents** | Yes, any MCP client | Usually | No, tied to one app |
+| **Where data lives** | One SQLite file you own | Varies | The vendor's servers |
+
 ## Built to be checked
 
 ```bash
@@ -145,7 +179,9 @@ With Docker running, `npm run test:docker` tests a temporary Compose stack: cros
 
 ## Open-source core
 
-SimpleAgentStore is licensed under **[Apache-2.0](./LICENSE)**. Contributions are welcome when they preserve the small deterministic core.
+SimpleAgentStore is licensed under **[Apache-2.0](./LICENSE)**. Contributions are welcome when they preserve the small deterministic core. New here? Start with an issue labelled [**good first issue**](https://github.com/darkrishabh/simple-agent-store/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+
+If SimpleAgentStore saves you a copy and paste between agents, a ⭐ on the repo helps other people find it.
 
 - **[Architecture](./docs/ARCHITECTURE.md)** — components, object contract, retrieval, and trust boundaries
 - **[Compatibility](./docs/COMPATIBILITY.md)** — tested runtimes, platforms, clients, and upgrade expectations

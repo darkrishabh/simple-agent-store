@@ -4,6 +4,11 @@ All notable changes to SimpleAgentStore are documented here. The project follows
 
 ## [Unreleased]
 
+### Documentation
+
+- README: animated "save in Claude, find in Codex" illustration, one-step MCP client connection, a short comparison table, release badge and a pointer to good first issues.
+- Package keywords now cover MCP server, Claude, Codex, Cursor, local-first and self-hosted searches.
+
 ## [0.3.0] - 2026-10-09
 
 ### Changed
