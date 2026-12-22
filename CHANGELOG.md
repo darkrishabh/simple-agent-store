@@ -4,6 +4,8 @@ All notable changes to SimpleAgentStore are documented here. The project follows
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-22
+
 ### Documentation
 
 - README: animated "save in Claude, find in Codex" illustration, one-step MCP client connection, a short comparison table, release badge and a pointer to good first issues.
@@ -54,6 +56,7 @@ All notable changes to SimpleAgentStore are documented here. The project follows
 
 - Loopback defaults, optional bearer-token authentication, environment-only tunnel configuration, and secret/data exclusions.
 
-[Unreleased]: https://github.com/darkrishabh/simple-agent-store/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/darkrishabh/simple-agent-store/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/darkrishabh/simple-agent-store/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/darkrishabh/simple-agent-store/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/darkrishabh/simple-agent-store/releases/tag/v0.2.0

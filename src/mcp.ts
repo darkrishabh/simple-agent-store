@@ -67,7 +67,7 @@ export const MCP_SERVER_INSTRUCTIONS =
 export function createAgentStoreServer(databasePath: string, sharedStore?: AgentStore): McpServer {
   const store = sharedStore ?? new AgentStore(databasePath);
   const server = new McpServer(
-    { name: "simpleagentstore", version: "0.3.0" },
+    { name: "simpleagentstore", version: "0.3.1" },
     {
       instructions: MCP_SERVER_INSTRUCTIONS,
     },
