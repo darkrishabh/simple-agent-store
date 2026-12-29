@@ -68,6 +68,20 @@ const skill = readFileSync("plugins/simpleagentstore/skills/simpleagentstore-rou
 assert(/^---\n[\s\S]*?^name:\s*simpleagentstore-routing\s*$/m.test(skill), "routing skill frontmatter is invalid");
 assert(/^description:\s*\S+/m.test(skill), "routing skill description is missing");
 
+
+// The cloud Claude bundle is deliberately separate from the loopback-only plugins.
+const cloudRoot = "plugins/simpleagentstore-cloud";
+const cloud = readJson(join(cloudRoot, ".claude-plugin/plugin.json"));
+const cloudMcp = readJson(join(cloudRoot, ".mcp.json"));
+assert(cloud.name === "simpleagentstore-cloud" && cloud.displayName === "Simple Agent Store", "cloud Claude plugin must be distinct from local plugin");
+assert(/^\d+\.\d+\.\d+$/.test(cloud.version), "cloud Claude plugin must have an independent release version");
+assert(cloud.license === "Apache-2.0" && existsSync(join(cloudRoot, "LICENSE")), "cloud plugin license missing");
+assert(Object.keys(cloudMcp.mcpServers).join() === cloud.name, "cloud plugin must have exactly one named MCP server");
+const cloudServer = cloudMcp.mcpServers[cloud.name];
+assert(JSON.stringify(cloudServer) === JSON.stringify({ type: "http", url: "https://www.simpleagentstore.com/api/mcp" }), "cloud plugin must use production HTTPS with no embedded credentials or local commands");
+assert(existsSync(join(cloudRoot, "README.md")), "cloud plugin README missing");
+assert(existsSync(join(cloudRoot, "skills/simpleagentstore-routing/SKILL.md")), "cloud routing skill missing");
+
 function sourceFiles(directory = ".") {
   const skippedDirectories = new Set([".git", "dist", "node_modules"]);
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
