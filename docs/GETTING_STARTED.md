@@ -42,6 +42,12 @@ claude --plugin-dir "$PWD/plugins/simpleagentstore"
 
 Both plugins target the default local endpoint without a bearer token. They do not start the server, install themselves into other clients, bypass approvals, or guarantee model tool selection.
 
+## Hosted Cloud plugin for Claude
+
+The separate [Claude Cloud bundle](../plugins/simpleagentstore-cloud) targets the managed production service, not the local Docker or native SQLite server. It uses an HTTPS MCP endpoint and OAuth, with no embedded credentials or shell commands. In Claude, authenticate to the same Cloud account as your other connected agents. Until the public directory listing is approved, add `https://www.simpleagentstore.com/api/mcp` as a custom remote MCP connector and sign in via OAuth. Do not connect both the local and cloud variants unless you intend to use distinct stores.
+
+Maintainers: see [Claude directory submission](CLAUDE_DIRECTORY.md) for packaging, validation, connector review, and cross-client verification.
+
 ## Native Node.js alternative
 
 Requires Node.js 22+. Run `npm ci`. The dashboard and MCP adapter share `data/agentstore.sqlite` by default. Optionally copy `.env.example` to `.env` and set `AGENTSTORE_DB_PATH` to a persistent SQLite file. Native npm commands load `.env`, then `.env.local`; exported environment variables win. Keep the configured path the same for both adapters. Docker data and native data are separate unless explicitly migrated.
