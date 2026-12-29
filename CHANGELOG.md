@@ -4,6 +4,10 @@ All notable changes to SimpleAgentStore are documented here. The project follows
 
 ## [Unreleased]
 
+### Added
+
+- Press `/` in the dashboard to focus search from the object list or details drawer.
+
 ## [0.3.1] - 2026-12-22
 
 ### Documentation

@@ -61,7 +61,15 @@ function bindEvents() {
       renderTable();
     }
   });
-  document.addEventListener("keydown", (event) => { if (event.key === "Escape" && elements.drawer.classList.contains("open")) closeDrawer(); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && elements.drawer.classList.contains("open")) closeDrawer();
+    if (event.key !== "/" || event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target.isContentEditable || event.target.closest?.("input, textarea, select, dialog")) return;
+
+    event.preventDefault();
+    if (elements.drawer.classList.contains("open")) closeDrawer();
+    elements.query.focus();
+  });
 }
 
 async function refreshAll() {
