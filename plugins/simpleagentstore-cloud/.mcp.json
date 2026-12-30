@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "simpleagentstore-cloud": {
+      "type": "http",
+      "url": "https://www.simpleagentstore.com/api/mcp"
+    }
+  }
+}
