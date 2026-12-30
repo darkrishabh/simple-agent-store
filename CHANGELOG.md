@@ -7,6 +7,7 @@ All notable changes to SimpleAgentStore are documented here. The project follows
 ### Added
 
 - Press `/` in the dashboard to focus search from the object list or details drawer.
+- `examples/node-client.mjs`: a plain-script MCP client that stores one note, searches for it and prints what comes back, to try the store without an agent client. Linked from the README and the getting-started guide (#27).
 
 ### Documentation
 
