@@ -10,6 +10,7 @@
   <img src="https://img.shields.io/badge/Node.js-22%2B-339933?style=flat-square" alt="Node.js 22 or later" />
   <img src="https://img.shields.io/badge/storage-SQLite-003B57?style=flat-square" alt="SQLite storage" />
   <img src="https://img.shields.io/badge/adapter-MCP-111827?style=flat-square" alt="MCP adapter" />
+  <a href="https://glama.ai/mcp/servers/darkrishabh/simple-agent-store"><img src="https://glama.ai/mcp/servers/darkrishabh/simple-agent-store/badges/score.svg" alt="Simple Agent Store MCP server on Glama" /></a>
 </p>
 
 <p align="center">
