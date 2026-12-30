@@ -42,7 +42,9 @@ describe("native dashboard configuration", () => {
     });
     const page = await fetch(url);
     expect(page.status).toBe(200);
-    expect(await page.text()).toContain("<title>SimpleAgentStore Dashboard</title>");
+    const html = await page.text();
+    expect(html).toContain("<title>SimpleAgentStore Dashboard</title>");
+    expect(html).toMatch(/<input [^>]*type="search"[^>]*aria-keyshortcuts="\/"/);
     expect((await fetch(`${url}/app.js`)).status).toBe(200);
     expect((await fetch(`${url}/api/health`)).status).toBe(200);
     expect((await fetch(`${url}/api/stats`, { headers: { Origin: "https://attacker.example" } })).status).toBe(403);

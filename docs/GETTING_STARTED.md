@@ -176,6 +176,8 @@ npm run dashboard
 
 Open `http://127.0.0.1:4310`. Browse metrics and objects, filter and search, inspect full JSON, and create, update, or delete objects. The dashboard is a local adapter over the same core store.
 
+Press `/` to focus search without changing your query. This also closes the details drawer. In form fields and dialogs, `/` keeps its usual behavior.
+
 ## Development HTTPS tunnel
 
 Configure your own Cloudflare tunnel and HTTPS hostname pointing to `/mcp`. Set these in the gitignored `.env.local` for the native workflow (or explicitly use `--env-file .env.local` for Compose):

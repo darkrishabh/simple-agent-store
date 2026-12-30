@@ -4,6 +4,10 @@ All notable changes to SimpleAgentStore are documented here. The project follows
 
 ## [Unreleased]
 
+### Added
+
+- Press `/` in the dashboard to focus search from the object list or details drawer.
+
 ### Documentation
 
 - Getting Started: Cursor MCP setup section with the `mcp.json` snippet for the local HTTP endpoint and how to confirm the five tools appear.
