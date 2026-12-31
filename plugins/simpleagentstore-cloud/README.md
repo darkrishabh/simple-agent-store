@@ -16,6 +16,10 @@ If the directory listing is not yet available, you can add the production endpoi
 - “Add a todo to review the draft.”
 - “Show all my pending todos.”
 - “Find the launch note I saved.”
+- “Hand this launch checklist to ChatGPT.”
+- “Check my handoffs.”
+
+Handoffs are stored briefs or todos, not messages to a running agent. The recipient retrieves them using the same account.
 
 The skill requires successful tool calls before claiming persistence. Listing is paginated, search retrieves candidates, and exact-key retrieval returns the stored value. Updating an existing key replaces the object; deletion is permanent and only performed at the user's explicit request.
 

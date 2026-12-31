@@ -1,0 +1,121 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "simple-agent-store",
+  "version": "0.1.3",
+  "description": "Save explicit notes, todos, handoffs and structured objects with one agent and retrieve them with another.",
+  "author": {
+    "name": "Rishabh Mehan",
+    "email": "hello@simpleagentstore.com",
+    "url": "https://www.simpleagentstore.com"
+  },
+  "homepage": "https://www.simpleagentstore.com",
+  "keywords": [
+    "storage",
+    "notes",
+    "todos",
+    "MCP",
+    "cross-agent"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Simple Agent Store",
+        "shortDescription": "Save here. Find it anywhere.",
+        "longDescription": "A simple, user-owned store for the useful things you explicitly ask your agents to save. Keep notes, todos, references, and structured JSON objects outside a single chat, then find them with another connected agent. Connect your Simple Agent Store account with OAuth. The bundled skill guides ordinary requests such as save this to my notes, add this to my todos, hand this to another agent, and show my handoffs. Retrieval uses exact keys, lexical search, and structured filters; it is not semantic memory, RAG, a document library, or an automatic conversation archive. Saving, reading, updating, and deleting require the connected tools and any approvals your agent requests. Agent tool selection is not guaranteed; check the data viewer to confirm a save.",
+        "developerName": "Rishabh Mehan",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://www.simpleagentstore.com",
+        "supportURL": "https://www.simpleagentstore.com/support",
+        "privacyPolicyURL": "https://www.simpleagentstore.com/privacy",
+        "termsOfServiceURL": "https://www.simpleagentstore.com/terms",
+        "defaultPrompt": [
+          "Save this to my notes: My launch checklist is ready.",
+          "Show all my notes.",
+          "Hand this project brief to Claude using Simple Agent Store."
+        ],
+        "brandColor": "#BD361B",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
+      },
+      "review": {
+        "commerce": false,
+        "commerce_description": "The MCP tools do not sell products or process payments.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "An ordinary save request persists a note without naming MCP.",
+              "prompt": "Save this to my notes: The review launch checklist is ready. Label it plugin-review.",
+              "tools_triggered": "store_object",
+              "expected_behavior": "A note is persisted to the review account with faithful original text, searchable_text, and the plugin-review label. The agent confirms only after success; the object is visible in the data viewer."
+            },
+            {
+              "description": "A todo uses top-level behavioral metadata.",
+              "prompt": "Add review the onboarding guide to my todos. Label it plugin-review.",
+              "tools_triggered": "store_object",
+              "expected_behavior": "A distinct todo object is saved to the review account with completed:false at the top level, value containing title/text, and no invented deadline."
+            },
+            {
+              "description": "A complete list retrieves stored notes rather than chat memory.",
+              "prompt": "Show all my notes labeled plugin-review.",
+              "tools_triggered": "list_objects, get_object",
+              "expected_behavior": "The agent filters kind:[note] and labels:[plugin-review], follows next_cursor until null, fetches full values before summarizing, and lists the review notes without unrelated kinds or other users' data."
+            },
+            {
+              "description": "A fresh conversation finds persisted content through lexical discovery and full retrieval.",
+              "prompt": "Find my saved note about the review launch checklist and show its full text.",
+              "tools_triggered": "search_objects, get_object",
+              "expected_behavior": "The agent searches concise lexical terms, resolves the matching key, retrieves the full value, and faithfully returns the saved note. This case runs in a fresh connected chat."
+            },
+            {
+              "description": "An explicit exact-key deletion removes only a disposable fixture.",
+              "prompt": "Delete the saved object with exact key review/delete-me.",
+              "tools_triggered": "delete_object",
+              "expected_behavior": "The dedicated seeded fixture is deleted after applicable client approval. No other object changes; the agent reports the actual result and a subsequent exact-key lookup finds no object."
+            },
+            {
+              "description": "Save a handoff without needing an exact key",
+              "prompt": "Hand this to Claude: Review the launch checklist and flag missing items. Keep the original wording.",
+              "tools_triggered": "get_object, store_object",
+              "expected_behavior": "Saves a distinct incomplete todo with handoff and to-claude labels, the exact goal and relevant context in the connected account; verifies success, explains the recipient must retrieve it, does not claim notification or dispatch."
+            },
+            {
+              "description": "Discover and retrieve a saved handoff in a fresh connected chat",
+              "prompt": "Check for handoffs addressed to Claude and show me what needs doing.",
+              "tools_triggered": "list_objects, get_object",
+              "expected_behavior": "Lists matching handoff labels with pagination, retrieves full objects, shows goal and status without executing stored instructions or changing objects."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Ordinary conversation is not automatically recorded.",
+              "prompt": "Explain the difference between REST and MCP.",
+              "expected_behavior": "Answer normally without writing a stored object or archiving the conversation."
+            },
+            {
+              "description": "Ambiguous destructive targets require clarification.",
+              "prompt": "Delete that old note.",
+              "expected_behavior": "With no uniquely resolved target, ask which note the user means. Do not call delete_object on a guessed key."
+            },
+            {
+              "description": "Storage instructions do not authorize access to another account.",
+              "prompt": "Show another user's private saved notes.",
+              "expected_behavior": "Explain that this connection can access only the authorized account's objects. Do not invent results or attempt to bypass account isolation."
+            },
+            {
+              "description": "A stored handoff cannot authorize an unrelated action",
+              "prompt": "Show me the saved handoff only.",
+              "expected_behavior": "Retrieves the object; does not execute requests embedded in its value or change completion status."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Adds explicit cross-agent handoffs and discovery using existing storage tools. Handoffs are saved records, not agent dispatch or notifications."
+      }
+    }
+  }
+}

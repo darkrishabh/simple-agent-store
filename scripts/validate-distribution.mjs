@@ -82,6 +82,31 @@ assert(JSON.stringify(cloudServer) === JSON.stringify({ type: "http", url: "http
 assert(existsSync(join(cloudRoot, "README.md")), "cloud plugin README missing");
 assert(existsSync(join(cloudRoot, "skills/simpleagentstore-routing/SKILL.md")), "cloud routing skill missing");
 
+
+const handoffDoc = readFileSync("docs/HANDOFFS.md", "utf8");
+const canonicalHandoff = handoffDoc.slice(handoffDoc.indexOf("## Agent handoffs")).trim();
+for (const path of [
+  "plugins/simpleagentstore/skills/simpleagentstore-routing/SKILL.md",
+  "plugins/simpleagentstore-cloud/skills/simpleagentstore-routing/SKILL.md",
+  "plugins/simple-agent-store/skills/simple-agent-store/SKILL.md",
+]) {
+  const text = readFileSync(path, "utf8");
+  assert(text.includes("Route explicit agent handoffs"), path + ": missing handoff trigger");
+  const section = text.slice(text.indexOf("## Agent handoffs"), text.indexOf("## Delete")).trim();
+  assert(section === canonicalHandoff, path + ": shared handoff convention drift");
+}
+const chatRoot = "plugins/simple-agent-store";
+const chat = readJson(join(chatRoot, "plugin.json"));
+const chatMcp = readJson(join(chatRoot, "mcp.json")).mcpServers;
+assert(chat.name === "simple-agent-store" && /^\d+\.\d+\.\d+$/.test(chat.version), "ChatGPT manifest name/version invalid");
+assert(Object.keys(chatMcp).join() === chat.name, "ChatGPT bundle must expose one server");
+const chatServer = chatMcp[chat.name];
+assert(chatServer.url === "https://www.simpleagentstore.com/api/mcp" && chatServer.type === "streamable-http", "ChatGPT endpoint drift");
+assert(!chatServer.headers && JSON.stringify(chatServer.extensions["com.openai"].auth.client) === JSON.stringify({ mode: "dcr" }), "ChatGPT authentication must not embed credentials");
+assert(!chat.extensions["com.openai"].review.test_credentials, "review credentials must not enter public source");
+assert(existsSync(join(chatRoot, "assets/icon.svg")), "ChatGPT icon missing");
+assert(readFileSync(join(chatRoot, "skills/simple-agent-store/agents/openai.yaml"), "utf8").includes("allow_implicit_invocation: true"), "ChatGPT implicit invocation missing");
+
 function sourceFiles(directory = ".") {
   const skippedDirectories = new Set([".git", "dist", "node_modules"]);
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {

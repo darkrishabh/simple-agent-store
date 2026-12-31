@@ -1,8 +1,8 @@
 {
   "name": "simpleagentstore-cloud",
   "displayName": "Simple Agent Store",
-  "version": "0.1.0",
-  "description": "Save notes, todos, and structured objects in your own Simple Agent Store account, then retrieve them across connected AI assistants.",
+  "version": "0.1.1",
+  "description": "Save notes, todos, handoffs, and structured objects in your own Simple Agent Store account, then retrieve them across connected AI assistants.",
   "author": {
     "name": "Rishabh Mehan"
   },
