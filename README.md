@@ -44,6 +44,9 @@ Previously named AgentStore? See the [rename and upgrade guide](./docs/UPGRADING
 | “Save this to my notes: the launch checklist is ready.” | Writes a structured note to SimpleAgentStore. |
 | “What did I save about the launch?” | Searches for candidates, then fetches the selected object. |
 | “Show me all my notes.” | Lists your notes, following every cursor page. |
+| “Hand this checklist to Claude.” | Saves a labeled handoff that Claude can retrieve from the same store. |
+
+See [agent integrations](./plugins/README.md) and the [handoff convention](./docs/HANDOFFS.md). SAS does not dispatch or wake agents.
 
 **Switch agents. Keep your stuff.** All clients must connect to the same database/server. The optional routing skill helps turn ordinary save/retrieve requests into tool calls; write approvals and model behavior still apply.
 
