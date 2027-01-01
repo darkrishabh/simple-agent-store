@@ -27,11 +27,13 @@
 
 **One place for the things you tell your agents to keep.**
 
+[Run the open-source core locally](#try-it-locally) with SQLite, or **[use Simple Agent Store Cloud](https://www.simpleagentstore.com/?utm_source=github&utm_medium=referral&utm_campaign=dec26-launch&utm_content=readme-callout)** to connect your agents without running a server.
+
 <p align="center">
   <img src="./docs/assets/demo-save-in-claude-find-in-codex.svg" alt="Illustration: ask Claude to save a note, it is stored locally with store_object; later ask Codex what you saved and it finds it with search_objects and get_object." width="100%" />
 </p>
 
-SimpleAgentStore is a small, user-owned object store. Connect your agents to the same store, save something in one conversation, and retrieve it from another agent later. Your data lives in a local SQLite file—not inside a particular agent's chat history.
+SimpleAgentStore is a small, user-owned object store. Connect your agents to the same store, save something in one conversation, and retrieve it from another agent later. When you run it locally, your data lives in a SQLite file—not inside a particular agent's chat history.
 
 **A shared notepad for your agents—not a memory system.** No embeddings, no RAG pipeline, no silent remembering. Save explicitly. Retrieve when you need it.
 
@@ -127,8 +129,6 @@ To choose another SQLite file, set `AGENTSTORE_DB_PATH` in `.env` (see [.env.exa
 → **[Connect Codex or Claude, install routing plugins, and configure HTTPS](./docs/GETTING_STARTED.md)**
 
 > SimpleAgentStore is an open-source alpha for local, single-user use. It is not a production hosted or multi-tenant service.
-
-**Rather not host it yourself?** [Simple Agent Store Cloud](https://www.simpleagentstore.com/?utm_source=github&utm_medium=referral&utm_campaign=dec26-launch&utm_content=readme-callout) is the managed version: one remote MCP URL for ChatGPT, Claude, Codex and Cursor, free for the first 100 objects.
 
 ## What gets saved?
 
