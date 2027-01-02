@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/storage-SQLite-003B57?style=flat-square" alt="SQLite storage" />
   <img src="https://img.shields.io/badge/adapter-MCP-111827?style=flat-square" alt="MCP adapter" />
   <a href="https://glama.ai/mcp/servers/darkrishabh/simple-agent-store"><img src="https://glama.ai/mcp/servers/darkrishabh/simple-agent-store/badges/score.svg" alt="Simple Agent Store MCP server on Glama" /></a>
+  <a href="https://www.tensorblock.co/mcp/servers/github-darkrishabh-simple-agent-store-57b700fe"><img src="https://mcp-index.tensorblock.co/v1/servers/github-darkrishabh-simple-agent-store-57b700fe/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 <p align="center">
